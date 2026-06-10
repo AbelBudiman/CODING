@@ -1,0 +1,20 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head> 
+<body>
+<script>
+    let json_string = "{\"nama\": \"budi\", \"umur\":\"20\"}";
+    let new_obj = JSON.parse(json_string); //hasilnya adalah OBJECT
+    console.log(new_obj);
+    console.log("Namanya", new_obj.nama);
+    console.log("Umurnya", new_obj["umur"]);
+
+    let json_object = {"nama":"adhi","umur":"21"};
+    let json_string2 = JSON.stringify(json_object); //hasilnya adalah STRING
+    console.log(json_string2);
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <button id="satu">contoh 1</button>
+<button id="dua">contoh 2</button>
+<button id="tiga" onclick="coba">contoh 3</button>
+<script>
+    $(document).ready(function(){
+        $("#satu").click(()=> {
+            alert("Contoh event JQuery")
+        })
+    });
+
+    const btn = document.querySelector("#dua");
+    btn.addEventListener("click", ()=>alert("Contoh event JS biasa"));
+
+    function coba() {
+        alert("contoh JS function");
+    }
+</script>
+</body>
+</html>

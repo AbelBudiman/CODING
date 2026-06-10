@@ -1,0 +1,26 @@
+.container{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background-color: aquamarine;
+    grid-template-rows: 50px 50px 50px;
+    
+
+}
+.header{
+    grid-area: h;
+    background-color: blue;
+    border: 1px solid black;
+    color: white;
+}
+.main{
+    grid-area: m;
+    background-color: blue;
+    border: 1px solid black;
+    color: white;
+}
+.footer{
+    grid-area: f;
+    background-color: blue;
+    border: 1px solid black;
+    color: white;
+}

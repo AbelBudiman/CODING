@@ -1,0 +1,19 @@
+## Definisi Fungsi deklarasiMatriks(dimensi1, dimensi2)
+# Kamus Lokal
+# arr : var matriks kumpulan bilangan (matriks integer)
+# i : var pengendali pengulangan (integer)
+# dimensi1 : var ukuran dimensi pertama (integer)
+# dimensi2 : var ukuran dimensi kedua (integer)
+
+def deklarasiMatriks(dimensi1,dimensi2) :
+    arr = [None]*dimensi1 #array berisi 3 elemen
+    for i in range(0,dimensi1,1):
+        arr[i] = [None]*dimensi2
+    return arr
+
+def main():
+    d1 = 2
+    d2 = 3
+    deklarasiMatriks(d1,d2)
+if __name__ == '__main__':
+    main()

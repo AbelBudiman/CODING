@@ -1,0 +1,106 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #3b2314;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+}
+
+.navbar a {
+    color: #f5c842;
+    text-decoration: none;
+    padding: 10px;
+}
+
+
+.dropdown-parent {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 150px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px;
+    color: black;
+}
+
+.dropdown-parent:hover .dropdown {
+    display: block;
+}
+
+
+.hero {
+    height: 300px;
+    background: url('banner.jpg') center/cover no-repeat;
+    position: relative;
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: white;
+    font-weight: bold;
+}
+
+
+.menu-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    position: relative; 
+    background: white;
+    padding: 20px;
+    width: 200px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.price {
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    color: #f5c842;
+    font-weight: bold;
+}
+
+
+.about {
+    position: relative; 
+    margin: 20px;
+    padding: 20px;
+    background: #f4f4f4;
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #f5c842;
+    padding: 8px 12px;
+    font-weight: bold;
+}

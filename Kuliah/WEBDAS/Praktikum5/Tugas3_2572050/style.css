@@ -1,0 +1,85 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    font-family: monospace;
+}
+
+body {
+    background: #0d1117;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #161b22;
+    color: rgb(67, 132, 253);
+    padding: 15px;
+    position: sticky;
+    top: 0;
+}
+
+/* PROFILE */
+.profile-card {
+    text-align: center;
+    background: #161b22;
+    padding-bottom: 20px;
+}
+
+.banner {
+    height: 120px;
+    background: rgb(8, 144, 255);
+}
+
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+
+.profil {
+    width: 100px;
+    border-radius: 50%;
+    margin-top: -50px;
+}
+
+/* ONLINE BADGE */
+.online {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    color: lime;
+    font-size: 12px;
+}
+
+/* PROJECT */
+.projects {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.project {
+    position: relative;
+    background: #161b22;
+    padding: 40px;
+    overflow: hidden;
+    flex: 1;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(31, 111, 235, 0.92);
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.project:hover .overlay {
+    opacity: 1;
+}

@@ -1,0 +1,169 @@
+<!-- 2572050 - Abel Budiman Hardi Kustandi -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManajemenData-2572050</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: white;
+        }
+
+        input, button {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        .kotak {
+            border: 1px solid rgb(173, 173, 173);
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 15px;
+        }
+
+        .lulus {
+        color: green;
+        font-weight: bold;
+        }
+
+        .tidak-lulus {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Manajemen Data Mahasiswa</h2>
+
+    <input type="text" id="input-nama" placeholder="Nama mahasiswa">
+    <input type="number" id="input-nilai" placeholder="Nilai (0-100)">
+    <button id="btn-tambah">Tambah Data</button>
+
+    <br><br>
+
+    <button id="btn-semua">Semua</button>
+    <button id="btn-lulus">Lulus</button>
+    <button id="btn-tidak-lulus">Tidak Lulus</button>
+
+
+    <div id="kontainer-mahasiswa"></div>
+
+    <p id="ringkasan"></p>
+
+<script>
+    var dataMahasiswa = [
+        { nama: "Andi", nilai: 80 },
+        { nama: "Budi", nilai: 45 },
+        { nama: "Citra", nilai: 62 }
+    ];
+
+    function renderMahasiswa(data) {
+
+        var kontainer = document.getElementById("kontainer-mahasiswa");
+        var ringkasan = document.getElementById("ringkasan");
+
+        kontainer.innerHTML = "";
+
+        data.forEach((item)=>{
+
+            var divBaru = document.createElement("div");
+            divBaru.className = "kotak";
+
+            var status = "";
+
+            if(item.nilai >= 55) {
+                status = "Lulus";
+            }
+            else {
+                status = "Tidak Lulus";
+            }
+
+            var nama = document.createElement("p");
+            nama.innerText = "Nama : " + item.nama;
+
+            var nilai = document.createElement("p");
+            nilai.innerText = "Nilai : " + item.nilai;
+
+            var hasil = document.createElement("p");
+
+            if(item.nilai >= 55) {
+                hasil.innerHTML = "<span class='lulus'>Status : Lulus</span>";
+            }
+            else {
+                hasil.innerHTML = "<span class='tidak-lulus'>Status : Tidak Lulus</span>";
+            }
+
+            divBaru.appendChild(nama);
+            divBaru.appendChild(nilai);
+            divBaru.appendChild(hasil);
+
+            kontainer.appendChild(divBaru);
+
+        });
+
+        ringkasan.innerText = "Menampilkan " + data.length + " mahasiswa";
+    }
+
+
+    document.querySelector("#btn-tambah").addEventListener("click", ()=>{
+
+        var nama = document.getElementById("input-nama").value;
+        var nilai = parseInt(document.getElementById("input-nilai").value);
+
+        if(nama == "" || isNaN(nilai)) {
+            alert("Nama dan nilai harus diisi!");
+            return;
+        }
+
+        var mahasiswaBaru = {
+            nama: nama,
+            nilai: nilai
+        };
+
+        dataMahasiswa.push(mahasiswaBaru);
+
+        document.getElementById("input-nama").value = "";
+        document.getElementById("input-nilai").value = "";
+
+        renderMahasiswa(dataMahasiswa);
+
+    });
+
+
+    document.querySelector("#btn-semua").addEventListener("click", ()=>{
+
+        renderMahasiswa(dataMahasiswa);
+
+    });
+
+    document.querySelector("#btn-lulus").addEventListener("click", ()=>{
+
+        var dataLulus = dataMahasiswa.filter((item)=>{
+            return item.nilai >= 60;
+        });
+
+        renderMahasiswa(dataLulus);
+
+    });
+
+    document.querySelector("#btn-tidak-lulus").addEventListener("click", ()=>{
+
+        var dataTidakLulus = dataMahasiswa.filter((item)=>{
+            return item.nilai < 60;
+        });
+
+        renderMahasiswa(dataTidakLulus);
+
+    });
+
+    renderMahasiswa(dataMahasiswa);
+
+</script>
+
+</body>
+</html>

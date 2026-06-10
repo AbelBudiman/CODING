@@ -1,0 +1,54 @@
+<!--2572050 - Abel Budiman Hardi Kustandi-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorGen-2572050</title>
+    <script src="script.js"></script>
+
+    <style>
+        body{
+            margin: 0;
+        }
+        .one{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .box{
+            border: black 3px solid;
+            padding: 20px;
+            text-align: center;
+            background-color: white;
+        }
+        button{
+            padding: 12px 24px;
+            font-size: 12;
+        }
+    </style>
+</head>
+<body>
+    <div class="one">
+        <div class="box">
+            <h1>Color Generate</h1>
+            <button onclick="ubah()">Generate</button>
+        </div>
+    </div>
+<script>
+function ubah(){
+    var char = "0123456789ABCDEF";
+    var hex = "#";
+
+    for (var i=0; i<6; i++){
+        x = Math.floor((Math.random()*16));
+        hex = hex + char[x];
+    }
+
+    console.log(hex);
+    divOne.style.backgroundColor = hex;
+}
+</script>
+</body>
+</html>

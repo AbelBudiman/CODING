@@ -1,0 +1,45 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umur - 2572050</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <select name="tulisan" id="warna1">
+        <option value="red">Merah</option>
+        <option value="blue">Biru</option>
+    </select>
+    <div >
+        <h1>Pemeriksaan Umur</h1>
+        <p>Masukan Umur:</p>
+        <input type="text" name="umur" id="umur">
+        <button onclick="cek()">Periksa</button>
+        <div id="desc"></div>
+
+    </div>
+    <script>
+        function cek(){
+            var umur = parseInt(document.getElementById('desc').value);
+            var warna1 = document.getElementById('warna1').value;
+            var desc;
+            if (umur <= 0){
+                desc = "Masa umurnya 0 atau di bawah 0 sih!"
+            } else if (umur >= 1){
+                desc = "Kamu masih di bawah umur!"
+            } else if (umur >= 110){
+                desc = "Bisa sih tapi yang serius donk!"
+            } else if (umur >=60){
+                desc = "Kamu sudah lansia!"
+            } else {
+                desc = "Bisa sih tapi yang serius donk!"
+            }
+            var divDesc = document.getElementById('desc');
+            divDesc.innerHTML = desc;
+            divDesc.style.color = warna1;
+
+            
+        }
+    </script>
+</body>
+</html>

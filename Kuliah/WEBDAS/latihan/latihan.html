@@ -1,0 +1,148 @@
+<!-- 2572050 - Abel Budiman Hardi Kustandi -->
+<!-- 123456 - Nama Kamu -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+        *{
+            margin: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+        body{
+            display: grid;
+            grid-template-rows: 50px 1fr;
+            grid-template-columns: 150px 1fr;
+            grid-template-areas: 
+            "sidebar header"
+            "sidebar main-content";
+            height: 100vh;
+        }
+        .sidebar{
+            grid-area: sidebar;
+            background-color: rgb(52,58,64);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+        }
+        .sidebar h2{
+            font-size: 18px;
+            text-align: center;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        .sidebar a{
+            text-decoration: none;
+            color: white;
+            padding: 10px 5px;
+            font-size: smaller;
+        }
+        .sidebar a:hover{
+            background-color: rgb(73,80,87);
+        }
+        .btn-lgt{
+            background-color: red;
+            color: white;
+            font-size: 10px;
+            height: 30px;
+            margin: 5px;
+            padding: 5px;
+            margin-top: auto;
+        }
+        .header{
+            grid-area: header;
+            background-color: rgb(0,123,255);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px ;
+        }
+        .user-info{
+            display: flex;
+            align-items: center;
+        }
+        .user-info img{
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            padding: 0 5px;
+        }
+        .main-content{
+            grid-area: main-content;
+        }
+        .main-content h2{
+            margin-left: 15px ;
+            margin-top: 10px;
+        }
+        .card-container{
+            padding: 5px;
+            margin: 5px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(250px, 1fr));
+        }
+        .card{
+            box-shadow: 0 4px 6px rgb(0,0,0,0.1);
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid rgb(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        .card p{
+            color: blue;
+        }
+
+        </style>
+    </head>
+    <body>
+        <div class="sidebar">
+            <h2>Information System</h2>
+            <a href="#">Dashboard</a>
+            <a href="#">Laporan</a>
+            <a href="#">Pengguna</a>
+            <a href="#">Pengaturan</a>
+            <button class="btn-lgt">LogOut</button>
+        </div>
+
+        <div class="header">
+            <h2>Dashboard</h2>
+            <div class="user-info">
+                <span>Admin</span>
+                <img src="user.png" alt="">
+            </div>
+
+        </div>
+        <div class="main-content">
+            <h2>Ringkasan</h2>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Total Pengguna</h3>
+                    <p><b>1,275</b></p>
+                </div>
+                <div class="card">
+                    <h3>Penjualan Bulan Ini</h3>
+                    <p><b>150.151,152</b></p>
+                </div>
+                <div class="card">
+                    <h3>Tiket</h3>
+                    <p><b>24</b></p>
+                </div>
+                <div class="card">
+                    <h3>Feedback</h3>
+                    <p><b>320</b></p>
+                </div>
+            </div>
+        </div>
+    </body>
+    </html>
+</head>
+</body>
+</html

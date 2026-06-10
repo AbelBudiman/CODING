@@ -1,0 +1,70 @@
+<!-- 2572050 - Abel Budiman Hardi Kustandi -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game - 2572050</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="">
+            <img src="" alt="">
+        </div>
+        <div class="score">
+            <span id="playerScore">0</span>
+            -
+            <span id="botScore">0</span>
+        <div class="buttons">
+            <button onclick="suit('batu')">&#129704;</button>
+            <button onclick="suit('kertas')">&#128196;</button>
+            <button onclick="suit('gunting')">&#x2702;</button>
+
+             <div id="CompPick">
+                <img src="" alt="" width="10%" height="10%">
+             </div>
+            <div id="hasilSuit"></div>
+        </div>
+    </div>
+    <script>
+        function suit(inputUser){
+            var teksSuit = "GBK";
+            var idx = Math.floor(Math.random() * 3)
+            var pilihan = teksSuit[idx];
+
+            var gambarComp;
+            switch(idx){
+                case 0 : gambarComp = 'scissor.png';
+                    break;
+                case 1 : gambarComp = 'scissor.png';
+                    break;
+                case 2 : gambarComp = 'scissor.png';
+                    break;
+            }
+
+            var hasilSuit = document.getElementById('hasilSuit');
+            var teksHasil;
+            if(inputUser == pilihan){
+                teksHasil = "DRAW";
+            } else if (inputUser == 'gunting' && pilihan == 'B'){
+                teksHasil = "BOT WIN!"
+            } else if (inputUser == 'gunting' && pilihan == 'K'){
+                teksHasil = "YOU WIN"
+            } else if (inputUser == 'kertas' && pilihan == 'G'){
+                teksHasil = "BOT WIN!"
+            } else if (inputUser == 'kertas' && pilihan == 'B'){
+                teksHasil = "YOU WIN"
+            } else if (inputUser == 'batu' && pilihan == 'K'){
+                teksHasil = "BOT WIN!"
+            } else 
+                teksHasil = "YOU WIN"
+
+            hasilSuit.innerHTML = teksHasil;
+
+
+        }
+    </script>
+</body>
+</html>
